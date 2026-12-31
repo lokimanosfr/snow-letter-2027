@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b2833">
+<title>Полина и Паша, с Новым годом!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#092531;color:#ffedc7;font-family:Georgia,'Times New Roman',serif}
+.sky{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#285563 0%,#123b48 45%,#071c29 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+main{position:relative;display:grid;justify-items:center;align-content:center;min-height:100vh;min-height:100svh;gap:22px;padding:24px 0}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffde8e;outline-offset:7px}
+#card{display:block;width:min(88vw, max(295px,calc(75svh - 90px)),640px);aspect-ratio:3/4;perspective:1600px;container-type:inline-size}
+.paper,.face{display:block;position:absolute;inset:0;border-radius:4px}
+.paper{transform-style:preserve-3d;transition:transform 1s cubic-bezier(.58,.04,.22,1);box-shadow:0 20px 50px #010f18a6,0 3px 6px #0005}
+#card[aria-pressed=true] .paper{transform:rotateY(180deg)}
+.face{width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{transform:rotateY(180deg);background:radial-gradient(ellipse,#fff5de,#efdbb6);color:#223d3d;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8cqw;gap:4cqw;font-size:clamp(16px,4.55cqw,29px);line-height:1.32;text-wrap:pretty}
+.back:before,.back:after{content:'';position:absolute;inset:3cqw;border:1px solid #995035;pointer-events:none}
+.back:after{inset:4cqw;border-color:#bb9353}
+b,em{font-weight:normal;font-style:italic;color:#9e3925;font-size:1.38em;line-height:1.08}
+i{font-style:normal;color:#ac7836;letter-spacing:.18em}
+#flip{display:flex;align-items:center;gap:11px;font-size:18px;border:1px solid #dcb677a8;border-radius:32px;padding:12px 25px;background:#08212aba;transition:background .25s}
+#flip:hover{background:#27505a}
+@container(max-width:350px){.back{line-height:1.2;gap:2.5cqw}i{display:none}b,em{font-size:1.13em}}
+@media(prefers-reduced-motion:reduce){.paper{transition:none}}
+</style>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
+<main>
+<button id="card" aria-label="Перевернуть открытку" aria-pressed="false" aria-describedby="wish">
+<span class="paper">
+<img class="face" src="card.png" alt="Полине и Паше от Лены и Миши. С Новым годом!">
+<span class="face back" id="wish">
+<i>✧ ❄ ✧</i>
+<b>Полина и Паша!</b>
+<span>Пусть за окном метёт, дома пахнет мандаринами, а чай остывает за долгими разговорами о самом важном.</span>
+<span>Желаем вам здоровья и смелости мечтать вдвоём. Пусть почаще звучит ваше счастливое: «Помнишь, мы об этом мечтали?»</span>
+<span>Давайте чаще видеться! С&nbsp;вами нам всегда тепло!</span>
+<em>Обнимаем, Лена и Миша</em>
+<i>✦</i>
+</span></span></button>
+<button id="flip"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.6"/><path d="M5 9Q1 10 1 12C1 16 23 16 23 12Q23 10 19 9M12 5v2m0 10v2"/></svg><span>Перевернуть открытку</span></button>
+</main>
+<script>
+const card=document.querySelector('#card'), flip=document.querySelector('#flip');
+let back=false;
+card.onclick=flip.onclick=()=>{
+ back=!back;
+ card.setAttribute('aria-pressed',back);
+ card.setAttribute('aria-label',flip.lastElementChild.textContent=back?'Вернуть открытку':'Перевернуть открытку');
+};
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
+let w,h,scene,flakes;
+function star(c,x,y,r){
+ c.beginPath();
+ for(let j=0;j<8;j++){let a=j*Math.PI/4,s=j%2?r*.22:r;c.lineTo(x+Math.cos(a)*s*.75,y+Math.sin(a)*s)}
+ c.closePath();c.fill();
+}
+function ornament(c,x,y,r,red){
+ c.save();c.translate(x,y);c.scale(r/50,r/50);
+ c.strokeStyle='#e2bc78';c.lineWidth=1.3;c.beginPath();c.moveTo(0,-55);c.lineTo(0,-2000);c.stroke();
+ c.fillStyle='#cca05c';c.fillRect(-10,-58,20,12);
+ const g=c.createRadialGradient(-19,-24,2,0,0,60);
+ [red?'#ef9362':'#ffe6a5',red?'#b8422f':'#ca914a',red?'#631d1c':'#704624'].forEach((v,j)=>g.addColorStop(j*.5,v));
+ c.fillStyle=g;c.beginPath();c.arc(0,0,50,0,7);c.fill();c.stroke();c.clip();
+ c.fillStyle=c.strokeStyle=red?'#ffdf95':'#86422d';
+ for(let a of [-21,-16,16,21]){c.beginPath();c.moveTo(-50,a-5);c.quadraticCurveTo(0,a+5,50,a-5);c.stroke()}
+ for(let j=-2;j<=2;j++){star(c,21*j,-j*j,j%2?7:13);star(c,21*j+10,-j*j,2.4)}
+ c.restore()
+}
+function setup(){
+ w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio,2);
+ canvas.width=w*d;canvas.height=h*d;
+ scene=document.createElement('canvas');scene.width=canvas.width;scene.height=canvas.height;
+ const c=scene.getContext('2d');c.scale(d,d);
+ for(let j=0;j<w*h/14500;j++){c.fillStyle='rgba(255,215,145,'+(.35+Math.random()*.6)+')';star(c,Math.random()*w,Math.random()*h,2+Math.random()*7)}
+ let margin=(w-card.offsetWidth)/2;
+ if(margin>115){
+ let r=Math.min(43,margin*.136,h*.055);
+ ornament(c,margin*.32,h*.245,r,true);ornament(c,margin*.67,h*.123,r*.6,false);
+ ornament(c,w-margin*.32,h*.17,r*.93,false);ornament(c,w-margin*.67,h*.30,r*.68,true)
+ }
+ for(let layer=0;layer<2;layer++){
+ c.fillStyle=layer?'#051923':'#0e303b';
+ for(let x=0;x<w+45;){
+ let height=(.06+.21*Math.pow(Math.abs(x/w*2-1),2))*(.55+Math.random()*.65)*h*(layer?.68:1);
+ c.save();c.translate(x,h-height);
+ for(let k=0;k<11;k++){let y=height*k/12,s=height*(.045+k*.017);c.beginPath();c.moveTo(0,y);
+ for(let side of [1,-1]){for(let m=1;m<=6;m++)c.lineTo(side*s*m/6,y+height*(.032*m+(m%2?.02:0)));c.lineTo(0,y+height*.16);c.moveTo(0,y)}
+ c.fill()}c.restore();x+=height*.19+3
+ }}
+ flakes=Array.from({length:Math.min(320,w*h/3600)},()=>[Math.random()*w,Math.random()*h,.45+Math.random()**3*2.35]);
+ draw(0)
+}
+function draw(t){
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(scene,0,0);ctx.save();ctx.scale(canvas.width/w,canvas.height/h);
+ for(let [x,y,r] of flakes){ctx.fillStyle='rgba(255,250,231,'+(.22+r*.18)+')';ctx.beginPath();ctx.arc(x+Math.sin(t*.00048+y)*14,(y+t*.015*(r+.6))%(h+6)-3,r,0,7);ctx.fill()}
+ ctx.restore()
+}
+function frame(t){if(!still.matches)draw(t);requestAnimationFrame(frame)}
+setup();window.onresize=setup;requestAnimationFrame(frame);
+</script>
+</html>
+
+
