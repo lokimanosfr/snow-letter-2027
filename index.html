@@ -10,10 +10,10 @@
 body{margin:0;background:#092531;color:#ffedc7;font-family:Georgia,'Times New Roman',serif}
 .sky{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#285563 0%,#123b48 45%,#071c29 100%)}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-main{position:relative;display:grid;justify-items:center;align-content:center;min-height:100vh;min-height:100svh;gap:22px;padding:24px 0}
+main{position:relative;display:grid;justify-items:center;align-content:center;min-height:100vh;min-height:100svh;gap:14px;padding:16px 0}
 button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
-button:focus-visible{outline:2px solid #ffde8e;outline-offset:7px}
-#card{display:block;width:min(88vw, max(295px,calc(75svh - 90px)),640px);aspect-ratio:3/4;perspective:1600px;container-type:inline-size}
+button:focus-visible,a:focus-visible{outline:2px solid #ffde8e;outline-offset:5px}
+#card{display:block;width:min(88vw, max(295px,calc(75svh - 130px)),640px);aspect-ratio:3/4;perspective:1600px;container-type:inline-size}
 .paper,.face{display:block;position:absolute;inset:0;border-radius:4px}
 .paper{transform-style:preserve-3d;transition:transform 1s cubic-bezier(.58,.04,.22,1);box-shadow:0 20px 50px #010f18a6,0 3px 6px #0005}
 #card[aria-pressed=true] .paper{transform:rotateY(180deg)}
@@ -25,6 +25,10 @@ b,em{font-weight:normal;font-style:italic;color:#9e3925;font-size:1.38em;line-he
 i{font-style:normal;color:#ac7836;letter-spacing:.18em}
 #flip{display:flex;align-items:center;gap:11px;font-size:18px;border:1px solid #dcb677a8;border-radius:32px;padding:12px 25px;background:#08212aba;transition:background .25s}
 #flip:hover{background:#27505a}
+#adventures{display:flex;align-items:center;justify-content:center;gap:10px;max-width:92vw;padding:12px 22px;background:#ffe4ae;color:#542b20;text-decoration:none;text-align:center;text-wrap:balance;font-size:18px;line-height:1.2;border:1px solid #ffefc9;border-radius:32px;box-shadow:0 4px 16px #04151c66}
+#adventures svg{flex:none}
+#adventures:hover{background:#fff1d2}
+@media(max-width:480px){#adventures{font-size:16px;padding:10px 16px}main{gap:11px}}
 @container(max-width:350px){.back{line-height:1.2;gap:2.5cqw}i{display:none}b,em{font-size:1.13em}}
 @media(prefers-reduced-motion:reduce){.paper{transition:none}}
 </style>
@@ -43,6 +47,7 @@ i{font-style:normal;color:#ac7836;letter-spacing:.18em}
 <i>✦</i>
 </span></span></button>
 <button id="flip"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.6"/><path d="M5 9Q1 10 1 12C1 16 23 16 23 12Q23 10 19 9M12 5v2m0 10v2"/></svg><span>Перевернуть открытку</span></button>
+<a id="adventures" href="book.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>Предлагаем вам вспомнить приключения</span></a>
 </main>
 <script>
 const card=document.querySelector('#card'), flip=document.querySelector('#flip');
